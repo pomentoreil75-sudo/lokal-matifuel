@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Mati Fuel Finder</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-logo">
+                ⛽ MATI<span>FUEL</span>
+            </div>
+
+            <p class="sidebar-label">
+                MANAGEMENT PANEL
+            </p>
+
+            <nav class="sidebar-menu">
+
+                <a href="#dashboard" class="sidebar-active">
+                    📊 Dashboard
+                </a>
+
+                <a href="#stations">
+                    ⛽ Manage Stations
+                </a>
+
+                <a href="#prices">
+                    💰 Fuel Prices
+                </a>
+
+                <a href="#availability">
+                    🟢 Fuel Availability
+                </a>
+
+                <a href="#closures">
+                    🔧 Station Closures
+                </a>
+
+                <a href="#announcements">
+                    📢 Announcements
+                </a>
+
+                <a href="../index.html">
+    🏠 View Website
+</a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="admin-login.html">
+                    ← Back to Admin Login
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="admin-main">
+
+            <!-- TOP HEADER -->
+
+            <div class="admin-topbar">
+
+                <div>
+                    <p class="admin-label">MATI FUEL FINDER</p>
+                    <h1>Admin Dashboard</h1>
+                    <p>
+                        Manage your fuel station information.
+                    </p>
+                </div>
+
+                <div class="admin-profile">
+                    👤 Administrator
+                </div>
+
+            </div>
+
+
+            <!-- DEMO WARNING -->
+
+            <div class="admin-warning">
+                ⚠️ Dashboard design preview only.
+                Data is illustrative. Authentication,
+                database updates, and management actions
+                are not connected yet.
+            </div>
+
+
+            <!-- DASHBOARD -->
+
+            <section id="dashboard">
+
+                <div class="admin-stats">
+
+                    <div class="admin-stat-card">
+
+                        <div class="stat-icon">⛽</div>
+
+                        <p>Total Stations</p>
+
+                        <h2>8</h2>
+
+                        <span>Sample station records</span>
+
+                    </div>
+
+
+                    <div class="admin-stat-card">
+
+                        <div class="stat-icon">🟢</div>
+
+                        <p>Open Stations</p>
+
+                        <h2>6</h2>
+
+                        <span>Sample operating status</span>
+
+                    </div>
+
+
+                    <div class="admin-stat-card">
+
+                        <div class="stat-icon">🔴</div>
+
+                        <p>Closed Stations</p>
+
+                        <h2>2</h2>
+
+                        <span>Sample closure status</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MANAGE STATIONS -->
+
+            <section class="admin-section" id="stations">
+
+                <div class="admin-section-header">
+
+                    <div>
+                        <h2>⛽ Manage Gas Stations</h2>
+
+                        <p>
+                            Preview of registered station information.
+                        </p>
+                    </div>
+
+                    <span class="admin-preview-badge">
+                        Design Preview
+                    </span>
+
+                </div>
+<!-- ADD AND EDIT STATION FORM -->
+
+<div class="station-form-container">
+
+    <h3 id="formTitle">➕ Add New Gas Station</h3>
+
+    <form id="stationForm">
+
+        <input type="hidden" id="editStationId">
+
+        <div class="admin-form-grid">
+
+            <div class="admin-form-group">
+                <label for="stationName">Station Name</label>
+
+                <input
+                    type="text"
+                    id="stationName"
+                    placeholder="Enter gasoline station name"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="admin-form-group">
+                <label for="stationLocation">Location</label>
+
+                <input
+                    type="text"
+                    id="stationLocation"
+                    placeholder="Enter station location"
+                    maxlength="200"
+                    required
+                >
+            </div>
+
+            <div class="admin-form-group">
+                <label for="stationAvailability">Station Status</label>
+
+                <select id="stationAvailability" required>
+                    <option value="unknown">Not Verified</option>
+                    <option value="open">Open</option>
+                    <option value="closed">Closed</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="admin-form-buttons">
+
+            <button type="submit" class="save-station-btn">
+                💾 Save Station
+            </button>
+
+            <button
+                type="button"
+                class="clear-station-btn"
+                id="clearStationBtn"
+            >
+                Clear
+            </button>
+
+        </div>
+
+    </form>
+
+    <p id="stationMessage" class="station-message" aria-live="polite"></p>
+
+</div>
+
+                <div class="admin-table-wrapper">
+
+    <table class="admin-table">
+
+        <thead>
+            <tr>
+                <th>Station</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Management</th>
+            </tr>
+        </thead>
+
+        <tbody id="adminStationTable"></tbody>
+
+    </table>
+
+</div>
+
+            </section>
+
+
+            <!-- ===================================
+     FUEL PRICE MANAGEMENT
+=================================== -->
+
+<section class="admin-section" id="prices">
+
+    <h2>💰 Fuel Price Management</h2>
+
+    <p>
+        Manage gasoline and diesel prices for
+        fuel stations in Mati City.
+    </p>
+
+    <div class="price-management-container">
+
+        <h3>⛽ Update Fuel Prices</h3>
+
+        <p class="price-description">
+            Select a gasoline station and enter
+            its fuel prices per liter.
+        </p>
+
+        <form id="fuelPriceForm">
+
+            <!-- SELECT STATION -->
+            <div class="fuel-price-field">
+
+                <label for="priceStation">
+                    Select Gasoline Station
+                </label>
+
+                <select id="priceStation" required>
+
+                    <option value="">
+                        -- Select Station --
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PRICE INPUTS -->
+            <div class="fuel-price-input-grid">
+
+                <!-- REGULAR -->
+                <div class="fuel-price-field">
+
+                    <label for="regularPrice">
+                        ⛽ Regular Gasoline
+                    </label>
+
+                    <div class="price-input-wrapper">
+
+                        <span>₱</span>
+
+                        <input
+                            type="number"
+                            id="regularPrice"
+                            min="0"
+                            max="1000"
+                            step="0.01"
+                            placeholder="0.00"
+                        >
+
+                    </div>
+
+                    <small>Price per liter</small>
+
+                </div>
+
+
+                <!-- PREMIUM -->
+                <div class="fuel-price-field">
+
+                    <label for="premiumPrice">
+                        💎 Premium Gasoline
+                    </label>
+
+                    <div class="price-input-wrapper">
+
+                        <span>₱</span>
+
+                        <input
+                            type="number"
+                            id="premiumPrice"
+                            min="0"
+                            max="1000"
+                            step="0.01"
+                            placeholder="0.00"
+                        >
+
+                    </div>
+
+                    <small>Price per liter</small>
+
+                </div>
+
+
+                <!-- DIESEL -->
+                <div class="fuel-price-field">
+
+                    <label for="dieselPrice">
+                        🚛 Diesel
+                    </label>
+
+                    <div class="price-input-wrapper">
+
+                        <span>₱</span>
+
+                        <input
+                            type="number"
+                            id="dieselPrice"
+                            min="0"
+                            max="1000"
+                            step="0.01"
+                            placeholder="0.00"
+                        >
+
+                    </div>
+
+                    <small>Price per liter</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+            <div class="admin-form-buttons">
+
+                <button type="submit" class="save-station-btn">
+                    💾 Save Fuel Prices
+                </button>
+
+                <button
+                    type="button"
+                    class="clear-station-btn"
+                    id="clearPriceBtn"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="priceMessage"
+           class="station-message"
+           aria-live="polite"></p>
+
+    </div>
+
+
+    <!-- SAVED PRICES TABLE -->
+
+    <div class="price-table-section">
+
+        <h3>📋 Fuel Price Records</h3>
+
+        <p>
+            Locally saved demonstration records.
+            Prices are not verified.
+        </p>
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Station</th>
+                        <th>Regular</th>
+                        <th>Premium</th>
+                        <th>Diesel</th>
+                        <th>Last Updated</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="fuelPriceTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+            <!-- FUEL AVAILABILITY MANAGEMENT -->
+
+<section class="admin-section" id="availability">
+
+    <h2>🟢 Fuel Availability Management</h2>
+
+    <p>
+        Manage available and unavailable fuel types
+        for gasoline stations in Mati City.
+    </p>
+
+    <div class="availability-container">
+
+        <h3>⛽ Update Fuel Availability</h3>
+
+        <p>
+            Select a station and update the availability
+            of each fuel type.
+        </p>
+
+        <form id="availabilityForm">
+
+            <!-- STATION SELECTION -->
+
+            <div class="availability-field">
+
+                <label for="availabilityStation">
+                    Select Gasoline Station
+                </label>
+
+                <select id="availabilityStation" required>
+
+                    <option value="">
+                        -- Select Station --
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- FUEL TYPES -->
+
+            <div class="availability-grid">
+
+                <!-- REGULAR GASOLINE -->
+
+                <div class="availability-card">
+
+                    <div class="availability-icon">⛽</div>
+
+                    <h3>Regular Gasoline</h3>
+
+                    <p>Update regular gasoline availability.</p>
+
+                    <label for="regularAvailability">
+                        Fuel Status
+                    </label>
+
+                    <select id="regularAvailability">
+
+                        <option value="unknown">
+                            Not Verified
+                        </option>
+
+                        <option value="available">
+                            Available
+                        </option>
+
+                        <option value="unavailable">
+                            Unavailable
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PREMIUM GASOLINE -->
+
+                <div class="availability-card">
+
+                    <div class="availability-icon">💎</div>
+
+                    <h3>Premium Gasoline</h3>
+
+                    <p>Update premium gasoline availability.</p>
+
+                    <label for="premiumAvailability">
+                        Fuel Status
+                    </label>
+
+                    <select id="premiumAvailability">
+
+                        <option value="unknown">
+                            Not Verified
+                        </option>
+
+                        <option value="available">
+                            Available
+                        </option>
+
+                        <option value="unavailable">
+                            Unavailable
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DIESEL -->
+
+                <div class="availability-card">
+
+                    <div class="availability-icon">🚛</div>
+
+                    <h3>Diesel</h3>
+
+                    <p>Update diesel fuel availability.</p>
+
+                    <label for="dieselAvailability">
+                        Fuel Status
+                    </label>
+
+                    <select id="dieselAvailability">
+
+                        <option value="unknown">
+                            Not Verified
+                        </option>
+
+                        <option value="available">
+                            Available
+                        </option>
+
+                        <option value="unavailable">
+                            Unavailable
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="admin-form-buttons">
+
+                <button type="submit" class="save-station-btn">
+                    💾 Save Availability
+                </button>
+
+                <button
+                    type="button"
+                    id="clearAvailabilityBtn"
+                    class="clear-station-btn"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+        <p
+            id="availabilityMessage"
+            class="station-message"
+            aria-live="polite"
+        ></p>
+
+    </div>
+
+
+    <!-- AVAILABILITY RECORDS -->
+
+    <div class="availability-records">
+
+        <h3>📋 Fuel Availability Records</h3>
+
+        <p>
+            Locally saved demonstration information.
+            Availability has not been independently verified.
+        </p>
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Station</th>
+                        <th>Regular</th>
+                        <th>Premium</th>
+                        <th>Diesel</th>
+                        <th>Last Updated</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="availabilityTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+           <!-- =====================================
+     STATION CLOSURE MANAGEMENT
+===================================== -->
+
+<section class="admin-section" id="closures">
+
+    <h2>🔧 Station Closure Management</h2>
+
+    <p>
+        Manage temporary station closures,
+        reopening dates, and important advisories.
+    </p>
+
+    <div class="closure-management-container">
+
+        <h3>⛽ Update Station Operating Status</h3>
+
+        <p>
+            Select a gasoline station to manage its
+            operating status and closure information.
+        </p>
+
+        <form id="closureForm">
+
+            <!-- SELECT STATION -->
+
+            <div class="closure-field">
+
+                <label for="closureStation">
+                    Select Gasoline Station
+                </label>
+
+                <select id="closureStation" required>
+                    <option value="">
+                        -- Select Station --
+                    </option>
+                </select>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="closure-field">
+
+                <label for="closureStatus">
+                    Station Status
+                </label>
+
+                <select id="closureStatus" required>
+
+                    <option value="unknown">
+                        Not Verified
+                    </option>
+
+                    <option value="open">
+                        🟢 Open
+                    </option>
+
+                    <option value="closed">
+                        🔴 Temporarily Closed
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CLOSURE DETAILS -->
+
+            <div id="closureDetails">
+
+                <div class="closure-field">
+
+                    <label for="closureReason">
+                        Reason for Closure
+                    </label>
+
+                    <select id="closureReason">
+
+                        <option value="">
+                            -- Select Reason --
+                        </option>
+
+                        <option value="Equipment Maintenance">
+                            Equipment Maintenance
+                        </option>
+
+                        <option value="Fuel Supply Shortage">
+                            Fuel Supply Shortage
+                        </option>
+
+                        <option value="Scheduled Maintenance">
+                            Scheduled Maintenance
+                        </option>
+
+                        <option value="Emergency Closure">
+                            Emergency Closure
+                        </option>
+
+                        <option value="Power Interruption">
+                            Power Interruption
+                        </option>
+
+                        <option value="Temporary Business Closure">
+                            Temporary Business Closure
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CUSTOM REASON -->
+
+                <div class="closure-field" id="customReasonGroup">
+
+                    <label for="customClosureReason">
+                        Specify Closure Reason
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customClosureReason"
+                        placeholder="Enter closure reason"
+                        maxlength="200"
+                    >
+
+                </div>
+
+
+                <!-- REOPENING DATE -->
+
+                <div class="closure-field">
+
+                    <label for="reopeningDate">
+                        Expected Reopening Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="reopeningDate"
+                    >
+
+                    <small>
+                        Leave blank if the reopening date
+                        has not been confirmed.
+                    </small>
+
+                </div>
+
+
+                <!-- ADVISORY -->
+
+                <div class="closure-field">
+
+                    <label for="closureAdvisory">
+                        Station Advisory
+                    </label>
+
+                    <textarea
+                        id="closureAdvisory"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Enter an important announcement for drivers..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="admin-form-buttons">
+
+                <button type="submit" class="save-station-btn">
+                    💾 Save Closure Details
+                </button>
+
+                <button
+                    type="button"
+                    id="clearClosureBtn"
+                    class="clear-station-btn"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+        <p
+            id="closureMessage"
+            class="station-message"
+            aria-live="polite"
+        ></p>
+
+    </div>
+
+
+    <!-- CLOSURE RECORDS -->
+
+    <div class="closure-records">
+
+        <h3>📋 Station Closure Records</h3>
+
+        <p>
+            Local demonstration records.
+            Closure and reopening information
+            has not been independently verified.
+        </p>
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Station</th>
+                        <th>Status</th>
+                        <th>Closure Reason</th>
+                        <th>Expected Reopening</th>
+                        <th>Last Updated</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="closureTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+            <!-- ANNOUNCEMENT MANAGEMENT -->
+
+<section class="admin-section" id="announcements">
+
+    <h2>📢 Announcement Management</h2>
+
+    <p>
+        Create and manage important announcements
+        for drivers in Mati City.
+    </p>
+
+    <div class="announcement-container">
+
+        <h3 id="announcementFormTitle">
+            ➕ Create New Announcement
+        </h3>
+
+        <form id="announcementForm">
+
+            <input type="hidden" id="announcementId">
+
+            <!-- TITLE -->
+
+            <div class="announcement-field">
+
+                <label for="announcementTitle">
+                    Announcement Title
+                </label>
+
+                <input
+                    type="text"
+                    id="announcementTitle"
+                    placeholder="Enter announcement title"
+                    maxlength="120"
+                    required
+                >
+
+            </div>
+
+
+            <!-- CATEGORY -->
+
+            <div class="announcement-field">
+
+                <label for="announcementCategory">
+                    Announcement Category
+                </label>
+
+                <select id="announcementCategory" required>
+
+                    <option value="">
+                        -- Select Category --
+                    </option>
+
+                    <option value="Fuel Price Update">
+                        💰 Fuel Price Update
+                    </option>
+
+                    <option value="Station Closure">
+                        🔴 Station Closure
+                    </option>
+
+                    <option value="Station Reopening">
+                        🟢 Station Reopening
+                    </option>
+
+                    <option value="Fuel Shortage">
+                        ⛽ Fuel Shortage
+                    </option>
+
+                    <option value="General Advisory">
+                        📢 General Advisory
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- STATION -->
+
+            <div class="announcement-field">
+
+                <label for="announcementStation">
+                    Gasoline Station
+                </label>
+
+                <select id="announcementStation">
+
+                    <option value="">
+                        All Stations / General Announcement
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div class="announcement-field">
+
+                <label for="announcementMessage">
+                    Announcement Message
+                </label>
+
+                <textarea
+                    id="announcementMessage"
+                    rows="5"
+                    maxlength="1000"
+                    placeholder="Write your announcement here..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="announcement-field">
+
+                <label for="announcementStatus">
+                    Publication Status
+                </label>
+
+                <select id="announcementStatus">
+
+                    <option value="draft">
+                        Draft
+                    </option>
+
+                    <option value="published">
+                        Published
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="admin-form-buttons">
+
+                <button type="submit" class="save-station-btn">
+                    💾 Save Announcement
+                </button>
+
+                <button
+                    type="button"
+                    id="clearAnnouncementBtn"
+                    class="clear-station-btn"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+        <p
+            id="announcementResult"
+            class="station-message"
+            aria-live="polite"
+        ></p>
+
+    </div>
+
+
+    <!-- ANNOUNCEMENT RECORDS -->
+
+    <div class="announcement-records">
+
+        <h3>📋 Announcement Records</h3>
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Station</th>
+                        <th>Status</th>
+                        <th>Updated</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="announcementTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        </main>
+
+    </div>
+<script src="../js/admin.js"></script>
+<script src="../js/prices.js"></script>
+<script src="../js/availability.js"></script>
+<script src="../js/closures.js"></script>
+<script src="../js/announcements.js"></script>
+</body>
+</html>

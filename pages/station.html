@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gas Stations | Mati Fuel Finder</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+   
+<header class="navbar">
+
+    <a href="../index.html" class="logo">
+        ⛽ MATI<span>FUEL</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="station.html">Gas Stations</a>
+        <a href="../index.html#about">About</a>
+        <a href="admin-login.html">Admin</a>
+    </nav>
+
+</header>
+
+
+    <!-- PAGE HEADER -->
+    <section class="station-page-header">
+
+        <span class="section-label">
+            MATI CITY, DAVAO ORIENTAL
+        </span>
+
+        <h1>Find Your Perfect Fuel Stop.</h1>
+
+        <p>
+            Compare gasoline prices, discover available fuel,
+            and locate gasoline stations around Mati City.
+        </p>
+
+        <div class="demo-notice">
+            ⚠️ DEMONSTRATION DATA:
+            Prices, availability, and closure information
+            shown below are fictional examples.
+            They are not verified live station information.
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="fuel-search-section">
+
+        <div class="filter-box">
+
+            <div class="filter-heading">
+                <h2>🔍 Find Affordable Fuel</h2>
+                <p>Search, compare, and choose your fuel stop.</p>
+            </div>
+
+            <div class="filter-grid">
+
+                <!-- SEARCH -->
+                <div class="filter-group">
+
+                    <label for="searchStation">
+                        Search Gas Station
+                    </label>
+
+                    <input
+                        type="text"
+                        id="searchStation"
+                        placeholder="Search Shell, Petron, SEAOIL..."
+                    >
+
+                </div>
+
+
+                <!-- FUEL TYPE -->
+                <div class="filter-group">
+
+                    <label for="fuelType">
+                        Fuel Type
+                    </label>
+
+                    <select id="fuelType">
+
+                        <option value="regular">
+                            Regular Gasoline
+                        </option>
+
+                        <option value="premium">
+                            Premium Gasoline
+                        </option>
+
+                        <option value="diesel">
+                            Diesel
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- STATION STATUS -->
+                <div class="filter-group">
+
+                    <label for="stationStatus">
+                        Station Availability
+                    </label>
+
+                    <select id="stationStatus">
+
+                        <option value="all">
+                            All Stations
+                        </option>
+
+                        <option value="open">
+                            Open Stations
+                        </option>
+
+                        <option value="closed">
+                            Closed Stations
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SORT -->
+                <div class="filter-group">
+
+                    <label for="sortPrice">
+                        Sort By
+                    </label>
+
+                    <select id="sortPrice">
+
+                        <option value="lowest">
+                            Price: Lowest to Highest
+                        </option>
+
+                        <option value="highest">
+                            Price: Highest to Lowest
+                        </option>
+
+                        <option value="name">
+                            Station Name A-Z
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULTS -->
+    <section class="fuel-results">
+
+        <div class="results-heading">
+
+            <div>
+                <span class="section-label">
+                    FUEL PRICE COMPARISON
+                </span>
+
+                <h2>Available Gas Stations</h2>
+
+                <p id="resultCount" aria-live="polite">
+                    Loading stations...
+                </p>
+            </div>
+
+            <div class="price-badge">
+                💚 Compare & Save
+            </div>
+
+        </div>
+
+
+        <!-- JAVASCRIPT CREATES STATION CARDS HERE -->
+        <div class="fuel-station-grid" id="stationContainer">
+        </div>
+
+    </section>
+
+
+    <!-- INFORMATION -->
+    <section class="fuel-information">
+
+        <div class="fuel-info-card">
+
+            <h2>💡 Smart Fuel Tips</h2>
+
+            <p>
+                Compare fuel prices before refueling to
+                find affordable options around Mati City.
+            </p>
+
+            <ul>
+                <li>✅ Compare prices for the same fuel type.</li>
+                <li>✅ Check whether your preferred fuel is available.</li>
+                <li>✅ Check station operating hours.</li>
+                <li>✅ Consider travel distance before choosing.</li>
+                <li>✅ Confirm current prices before visiting.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-logo">
+            ⛽ MATI<span>FUEL</span>
+        </div>
+
+        <p>
+            Find Better Fuel. Drive Smarter. Save More.
+        </p>
+
+        <p class="copyright">
+            © 2026 Mati Fuel Finder | Mati City, Davao Oriental
+        </p>
+
+    </footer>
+
+
+    <script src="../js/script.js"></script>
+
+</body>
+</html>
